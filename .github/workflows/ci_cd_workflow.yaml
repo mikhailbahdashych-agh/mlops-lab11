@@ -9,7 +9,7 @@ env:
 
 defaults:
  run:
-   working-directory: lab11
+   working-directory: .
 
 jobs:
  integration:
