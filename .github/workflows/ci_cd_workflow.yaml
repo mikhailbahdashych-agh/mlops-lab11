@@ -37,6 +37,9 @@ jobs:
      - name: Ruff check
        run: uv run ruff check .
 
+     - name: Run tests
+       run: uv run pytest tests/
+
  deployment:
   name: deploy_to_lambda
   runs-on: ubuntu-latest
@@ -90,7 +93,7 @@ jobs:
         REPOSITORY: ${{ env.ECR_REPOSITORY }}
         IMAGE_TAG: ${{ github.sha }}
       run: |
-        docker build -t $REPOSITORY:$IMAGE_TAG .
+        docker build --provenance=false -t $REPOSITORY:$IMAGE_TAG .
         docker tag $REPOSITORY:$IMAGE_TAG $REGISTRY/$REPOSITORY:$IMAGE_TAG
         docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
 
